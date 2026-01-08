@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Pengumuman extends Model
+{
+    use HasFactory;
+
+    protected $table = 'pengumumans';
+
+    protected $fillable = [
+        'judul',
+        'isi',
+        'kategori',
+        'tanggal_publish',
+        'is_active',
+        'picture_path',
+    ];
+
+    protected $casts = [
+        'tanggal_publish' => 'date',
+        'is_active' => 'boolean',
+    ];
+}

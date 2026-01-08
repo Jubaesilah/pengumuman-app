@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: api-pengumuman-app
+    volumes:
+      - ./pengumuman:/var/www/html
+      - ../assets-pengumuman:/var/www/html/storage/app/public/assets
+    networks:
+      - api-pengumuman-net
+    working_dir: /var/www/html
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    container_name: api-pengumuman-nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./pengumuman:/var/www/html
+      - ../assets-pengumuman:/var/www/html/storage/app/public/assets
+    depends_on:
+      - app
+    networks:
+      - api-pengumuman-net
+
+networks:
+  api-pengumuman-net:
+    name: api-pengumuman-net
